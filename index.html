@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Match — Kids Pro (EN)</title>
+  <meta name="theme-color" content="#0a0d1a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-blue kids-candy">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div id="toasts" class="toasts"></div>
+  <div class="container">
+    <header class="header-pro">
+      <div class="brand-row">
+        <img src="icons/logo.png" class="logo-img" alt="logo">
+        <div><h1 class="brand">Color Match — Kids Pro</h1>
+        <p class="tagline">Color 🎨 & Mascot 🐾 • Shop • Settings • Leaderboard</p></div>
+      </div>
+      <div class="toolbar">
+        <div class="coins">🪙 <b id="coins">0</b></div>
+        <div class="vols"><label>Music</label><input id="volMusic" type="range" min="0" max="1" step="0.01" value="0.18">
+          <label>SFX</label><input id="volSfx" type="range" min="0" max="1" step="0.01" value="0.5"></div>
+        <button id="btnMute" class="btn subtle">🔊</button>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="panel card glass page">
+      <h2 class="hero-title center">Choose a mode:</h2>
+      <div class="home-grid">
+        <button data-nav="gameColor" class="home-btn primary">🎨 Color Match</button>
+        <button data-nav="gameMascot" class="home-btn">🐾 Mascot Match</button>
+        <button data-nav="shop" class="home-btn">🛍️ Shop</button>
+        <button data-nav="settings" class="home-btn">⚙️ Settings</button>
+        <button data-nav="leaderboard" class="home-btn">🏆 Leaderboard</button>
+        <button data-nav="achievements" class="home-btn">🥇 Achievements</button>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="panel card glass page hidden">
+      <h3>Settings</h3>
+      <div class="grid2">
+        <div class="card soft glass">
+          <div class="row"><label>Duration</label><select id="duration" class="select"><option>30</option><option>45</option><option selected>60</option></select></div>
+          <div class="row"><label>Difficulty</label><select id="difficulty" class="select"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div>
+          <div class="row"><label>Theme</label><select id="theme" class="select"><option value="blue" selected>Blue</option><option value="purple">Purple</option><option value="teal">Teal</option><option value="candy">Candy 🍭</option><option value="rainbow">Rainbow 🌈</option><option value="space">Space 🌌</option></select></div>
+          <div class="row"><label>Voice</label><select id="voice" class="select"><option value="en" selected>English</option><option value="ar">Arabic</option><option value="off">Off</option></select></div>
+          <div class="row"><label>Default Mascot</label><select id="defMascot" class="select"><option>🐇 Bunny</option><option>🐼 Panda</option><option>🐧 Penguin</option><option>🦁 Lion</option><option>🐵 Monkey</option><option>🐱 Cat</option><option>🐶 Dog</option><option>🦉 Owl</option><option>🐻 Bear</option><option>🤖 Robot</option></select></div>
+        </div>
+        <div class="card soft glass">
+          <p class="muted">Settings are saved locally on your device.</p>
+          <button class="btn" data-nav="home">⬅️ Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" class="panel card glass page hidden">
+      <h3>Shop</h3>
+      <div id="shopGrid" class="shop-grid"></div>
+      <div class="row center"><button class="btn" data-nav="home">⬅️ Back</button></div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="panel card glass page hidden">
+      <h3>Achievements</h3>
+      <ul id="achList"></ul>
+      <div class="row center"><button class="btn" data-nav="home">⬅️ Back</button></div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="leaderboard" class="panel card glass page hidden">
+      <h3>Leaderboard</h3>
+      <ol id="lbList"></ol>
+      <div class="row center"><button class="btn" data-nav="home">⬅️ Back</button></div>
+    </section>
+
+    <!-- GAME COLOR -->
+    <section id="gameColor" class="page hidden">
+      <div class="hud">
+        <div>Mascot: <span id="mascotTxt" class="mascot">🐇</span></div>
+        <div>Level: <b id="level">1</b></div>
+        <div>Time: <b id="time">0</b>s</div>
+        <div>Score: <b id="score">0</b></div>
+        <div>Best: <b id="best">0</b></div>
+        <div>Streak: <b id="streak">0</b></div>
+      </div>
+      <div class="card playcard glass">
+        <div id="promptWord" class="gradient-text">BLUE</div>
+        <div id="colorBox"></div>
+        <div id="feedback" class="feedback"></div>
+        <div class="actions">
+          <button id="btnNo" class="btn pill">❌ Not Match</button>
+          <button id="btnYes" class="btn pill primary">✅ Match</button>
+        </div>
+      </div>
+      <div class="row center">
+        <button id="btnPause" class="btn">⏸️ Pause</button>
+        <button class="btn" data-nav="home">🏠 Menu</button>
+        <button id="btnRestart" class="btn primary">🔁 Restart</button>
+      </div>
+    </section>
+
+    <!-- GAME MASCOT -->
+    <section id="gameMascot" class="page hidden">
+      <div class="hud">
+        <div>Level: <b id="levelM">1</b></div>
+        <div>Time: <b id="timeM">0</b>s</div>
+        <div>Score: <b id="scoreM">0</b></div>
+        <div>Streak: <b id="streakM">0</b></div>
+      </div>
+      <div class="card playcard glass">
+        <div id="promptMascot" class="gradient-text">LION</div>
+        <div id="emojiBox" class="emojiShow">🦁</div>
+        <div id="feedbackM" class="feedback"></div>
+        <div class="actions">
+          <button id="btnNoM" class="btn pill">❌ Not Match</button>
+          <button id="btnYesM" class="btn pill primary">✅ Match</button>
+        </div>
+      </div>
+      <div class="row center">
+        <button id="btnPauseM" class="btn">⏸️ Pause</button>
+        <button class="btn" data-nav="home">🏠 Menu</button>
+        <button id="btnRestartM" class="btn primary">🔁 Restart</button>
+      </div>
+    </section>
+
+    <footer><small class="muted">Kids Pro (EN) — PWA • Offline • Shop • Settings • Leaderboard • Achievements</small></footer>
+  </div>
+
+  <script src="game.js" defer></script>
+  <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js'))}</script>
+</body>
+</html>
